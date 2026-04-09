@@ -1,0 +1,231 @@
+/* Variables de color */
+:root {
+    --primary-color: #3e2723; /* Marrón oscuro */
+    --accent-color: #d7ccc8; /* Crema */
+    --text-color: #333;
+    --bg-light: #f5f5f5;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Utilidades */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.section-padding { padding: 80px 0; }
+.bg-light { background-color: var(--bg-light); }
+.text-center { text-align: center; margin-bottom: 40px; }
+
+/* Tipografía */
+h1, h2, h3 { font-family: var(--font-heading); color: var(--primary-color); }
+h2 { font-size: 2.5rem; }
+
+/* Navegación */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+header .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; color: var(--primary-color); }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: var(--text-color); font-weight: 600; transition: color 0.3s; }
+nav a:hover { color: #8d6e63; }
+
+/* Sección Hero & Carrusel */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.carousel {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Filtro oscuro para leer el texto */
+}
+
+.slide.active { opacity: 1; }
+
+.hero-content { z-index: 1; max-width: 600px; padding: 20px; }
+.hero h1 { color: white; font-size: 4rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: transform 0.3s, background 0.3s;
+}
+.btn:hover { background: #5d4037; transform: translateY(-3px); }
+
+/* Grid de Menú */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.menu-item {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.menu-item:hover { transform: translateY(-10px); }
+.menu-item img { width: 100%; height: 200px; object-fit: cover; }
+.menu-item .item-info { padding: 20px; text-align: center; }
+.menu-item .price { display: block; margin-top: 10px; font-weight: bold; color: var(--primary-color); font-size: 1.2rem; }
+
+/* Footer */
+footer { background: var(--primary-color); color: var(--accent-color); text-align: center; padding: 20px 0; }
+
+/* Animaciones Custom */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+.fade-in { animation: fadeIn 2s ease forwards; }
+.slide-up { animation: slideUp 1s ease forwards; }
+
+/* Responsive básico */
+@media(max-width: 768px) {
+    header { flex-direction: column; padding: 15px; }
+    nav ul { margin-top: 15px; }
+    .hero h1 { font-size: 2.5rem; }
+}
+
+/* =========================================
+   NUEVA SECCIÓN: MENÚ COMPLETO (Tipo Lista)
+   ========================================= */
+
+.full-menu-section {
+    background-color: #ffffff; /* Fondo blanco para contrastar con Clásicos */
+}
+
+.full-menu-grid {
+    display: grid;
+    /* Crea 2 columnas si hay espacio (pantallas de más de 800px de ancho aprox) */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 50px 40px; /* Separación vertical y horizontal */
+    margin-top: 30px;
+}
+
+.full-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Imagen circular estilo pizza-menu */
+.circular-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* Sombra suave */
+    border: 3px solid white; /* Un bordecito blanco fino por si acaso */
+    flex-shrink: 0; /* Evita que la imagen se achique */
+}
+
+/* Contenedor del texto (título, precio, desc) */
+.item-text {
+    flex: 1;
+}
+
+/* Título y precio en la misma línea */
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+
+/* Nombre del producto */
+.item-header h3 {
+    font-family: var(--font-body); /* Usamos la fuente limpia (Poppins) como en tu referencia */
+    font-size: 1.15rem;
+    color: var(--text-color);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Precio a la derecha */
+.item-header .item-price {
+    font-weight: 600;
+    color: var(--text-color); /* Color oscuro como en la imagen, si quieres marrón pon var(--primary-color) */
+    font-size: 1rem;
+    white-space: nowrap; /* Evita que el precio se parta en dos líneas */
+    margin-left: 15px;
+}
+
+/* Descripción del producto */
+.item-desc {
+    font-size: 0.9rem;
+    color: #666; /* Texto secundario gris */
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* --- Responsividad para móviles --- */
+@media(max-width: 768px) {
+    .full-menu-grid {
+        grid-template-columns: 1fr; /* 1 sola columna en celular */
+        gap: 30px;
+    }
+    
+    .circular-img {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .item-header h3 {
+        font-size: 1.1rem;
+    }
+}
